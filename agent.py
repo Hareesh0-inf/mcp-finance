@@ -2,10 +2,17 @@
 from smolagents import ToolCallingAgent, ToolCollection, LiteLLMModel
 # Bring in MCP Client Side libraries
 from mcp import StdioServerParameters
+import os
+from dotenv import load_dotenv
 
-# Specify OpenAI LLM via LiteLLM
+load_dotenv()
+
+api_key = os.environ.get('GEMINI_API_KEY')
+
+print(api_key)
+# Specify Gemini LLM via LiteLLM
 model = LiteLLMModel(
-        model_id="gpt-4o") 
+        model_id="gemini/gemini-3-flash-preview", api_key=api_key) 
 
 # Outline STDIO stuff to get to MCP Tools
 server_parameters = StdioServerParameters(
